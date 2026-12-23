@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "370878584876",
+    "project_id": "fuelline-90070",
+    "storage_bucket": "fuelline-90070.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:370878584876:android:7758d357a1dc9ea58c9989",
+        "android_client_info": {
+          "package_name": "com.fuelstations.manager.server"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAntVLQ4Q2ba738G1dRHukVKxEDzEHLOIg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

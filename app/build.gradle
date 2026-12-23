@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+// يُفعَّل Firebase فقط إذا وُضع ملف google-services.json في هذا المجلد
+if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
+android {
+    namespace 'com.fuelstations.manager'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.fuelstations.manager.server'
+        minSdk 24
+        targetSdk 35
+        versionCode 12
+        versionName '2.0'
+    }
+    // debug: fixed key so a new build installs over the old one without losing data
+    // release: key from keystore.properties (local) or environment variables (GitHub secrets)
+    def ksProps = new Properties()
+    def ksFile = rootProject.file('keystore.properties')
+    if (ksFile.exists()) ksProps.load(new FileInputStream(ksFile))
+    def ksPath = ksProps['storeFile'] ?: System.getenv('KEYSTORE_FILE')
+    signingConfigs {
+        debug { storeFile file('debug.keystore') }
+        if (ksPath) {
+            release {
+                storeFile file(ksPath)
+                storePassword ksProps['storePassword'] ?: System.getenv('KEYSTORE_PASSWORD')
+                keyAlias ksProps['keyAlias'] ?: System.getenv('KEY_ALIAS')
+                keyPassword ksProps['keyPassword'] ?: System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { manifestPlaceholders = [cleartext: 'true'] }
+        release {
+            manifestPlaceholders = [cleartext: 'false']
+            if (ksPath) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'com.google.firebase:firebase-messaging:24.0.3'
+}
